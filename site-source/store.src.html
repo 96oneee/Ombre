@@ -6,7 +6,7 @@
 /* Layout: luxury beach-label store. Full-bleed photography, centred wordmark header, sand paper ground, deep-sea ink, brand blue for action only. */
 :root{
   --sand:#f2f0e4; --paper:#f8f7ef; --stone:#e6e2d0; --ink:#10323b; --ink-2:#4b6268; --sea:#227b92; --on-sea:#f6f4ea;
-  --wood:#a96a2a; --line:rgba(16,50,59,.14); --line-2:rgba(16,50,59,.28); --studio:#e4e4e1; --err:#a33b25; --ok:#2c7a4f;
+  --wood:#a96a2a; --line:rgba(16,50,59,.14); --line-2:rgba(16,50,59,.28); --studio:#e9dcc6; --err:#a33b25; --ok:#2c7a4f;
   --shadow:0 30px 60px -30px rgba(16,50,59,.35);
   --display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
   --body:"Manrope","Avenir Next","Helvetica Neue",system-ui,sans-serif;
@@ -110,7 +110,13 @@ body.over header.site:not(.solid) .bubble{background:#f6f4ea;color:#10323b}
 .hero h1 .up{display:block;font-style:normal;font-size:.42em;letter-spacing:.01em;margin-bottom:.1em;padding-left:.12em}
 .hero .row{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-top:clamp(20px,3vw,36px);border-top:1px solid rgba(246,244,234,.3);padding-top:22px}
 .hero .row p{max-width:36ch;font-size:15px;opacity:.9}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero.duo-h img{transition:opacity .9s var(--ease)}.hero.duo-h img.off{opacity:0}
+.hero.duo-h::after{background:linear-gradient(180deg,rgba(40,24,8,.35) 0%,rgba(40,24,8,0) 30%,rgba(40,24,8,0) 50%,rgba(30,18,6,.62) 100%)}
+.hero.duo-h h1{font-size:clamp(58px,8.4vw,140px)}
+.hero.duo-h h1 .up{font-family:var(--body);font-style:normal;font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;margin-bottom:22px;padding-left:4px}
+@media (max-width:860px){.hero.duo-h img{object-position:74% 50%}}
+.hero .hsw{display:flex;gap:8px;margin-right:6px}.hero .hsw .swb{color:#f6f4ea;border-color:rgba(246,244,234,.4);backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}.hero .hsw .swb[aria-pressed="true"]{border-color:#f6f4ea}
 .hero .badge{position:absolute;z-index:2;right:var(--gut);top:calc(78px + 36px + 28px);width:118px;height:118px;border-radius:50%;border:1px solid rgba(246,244,234,.5);display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;line-height:1.5;backdrop-filter:blur(6px);background:rgba(16,50,59,.18)}
 .hero .badge b{display:block;font-family:var(--display);font-size:34px;letter-spacing:0;font-weight:400;text-transform:none}
 @media (max-width:860px){.hero .badge{top:auto;bottom:auto;top:96px;width:92px;height:92px}.hero .badge b{font-size:26px}}
@@ -977,8 +983,8 @@ function saveCfg(){if(LIVE){const c={price:CFG.price,delivery:CFG.delivery,wa:CF
 loadCfg();
 const waFmt=()=>"+"+WA.replace(/^(961)(\d{1,2})(\d{3})(\d{3})$/,"$1 $2 $3 $4");
 const COLORS={
-  beige:{name:"Beige",hex:"#ebe4d2",stock:50,imgs:["img/beige.jpg","img/beige-detail.jpg","img/inuse.jpg","img/couple.jpg"],alt:"img/inuse-wide.jpg"},
-  blue:{name:"Blue",hex:"#27a7c9",stock:50,imgs:["img/blue.jpg","img/blue-detail.jpg","img/inuse-wide.jpg","img/hands.jpg"],alt:"img/inuse.jpg"}
+  beige:{name:"Beige",hex:"#ebe4d2",stock:50,imgs:["https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9269bc96-7451-4471-9316-e9524e1fad19.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9ec7d0d6-8863-4e35-bd22-d7173cd4d8ff.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/42825e0c-7d9f-4c0b-8974-a5d83e0d84d0.webp","img/beige.jpg","img/beige-detail.jpg"],alt:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/42825e0c-7d9f-4c0b-8974-a5d83e0d84d0.webp"},
+  blue:{name:"Blue",hex:"#27a7c9",stock:50,imgs:["https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/eeff6310-0722-4971-b774-25b6e67449e1.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/62191628-9cc3-4344-9c1f-3d87c026c33f.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/59eb4910-f2b2-448a-bfa9-5558c8e576f9.webp","img/blue.jpg","img/blue-detail.jpg"],alt:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/59eb4910-f2b2-448a-bfa9-5558c8e576f9.webp"}
 };
 const GOV=["Beirut","Mount Lebanon","North","Akkar","Bekaa","Baalbek-Hermel","South","Nabatieh"];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], app=$("#app");
@@ -1007,26 +1013,26 @@ const sub=()=>items().reduce((s,[,q])=>s+q*PRICE,0);
 /* ticker */
 
 /* ---------- editable site content ---------- */
-const LIB=["img/beige-cut.webp","img/blue-cut.webp","img/inuse-wide.jpg","img/inuse.jpg","img/couple.jpg","img/hands.jpg","img/shore.jpg","img/beige.jpg","img/blue.jpg","img/beige-detail.jpg","img/blue-detail.jpg"];
+const LIB=["https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/42825e0c-7d9f-4c0b-8974-a5d83e0d84d0.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/59eb4910-f2b2-448a-bfa9-5558c8e576f9.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9269bc96-7451-4471-9316-e9524e1fad19.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/eeff6310-0722-4971-b774-25b6e67449e1.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9ec7d0d6-8863-4e35-bd22-d7173cd4d8ff.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/62191628-9cc3-4344-9c1f-3d87c026c33f.webp","img/beige-cut.webp","img/blue-cut.webp","img/inuse-wide.jpg","img/inuse.jpg","img/couple.jpg","img/hands.jpg","img/shore.jpg","img/beige.jpg","img/blue.jpg","img/beige-detail.jpg","img/blue-detail.jpg"];
 const uid=()=>Math.random().toString(36).slice(2,9);
 const DEFAULT_SITE={
-  theme:{bg:"#f2f0e4",text:"#10323b",accent:"#227b92",display:"Bodoni Moda",body:"Manrope",buttons:"square"},
+  theme:{bg:"#f4ede1",text:"#10323b",accent:"#227b92",display:"Bodoni Moda",body:"Manrope",buttons:"square"},
   global:{ticker:["Cash on delivery across Lebanon","Delivery {fee}, anywhere in Lebanon","Two colours: Beige and Blue","Sun? Blocked.","Follow @weareombre"],
     footerTitle:"Sun? Blocked.",footerText:"A square folding shade, delivered anywhere in Lebanon. Pay in cash when it arrives.",instagram:"https://www.instagram.com/weareombre/"},
   home:[
-    {id:"hero",type:"hero",s:{layout:"cinematic",image:"img/inuse-wide.jpg",img_beige:"img/beige-cut.webp",img_blue:"img/blue-cut.webp",eyebrow:"OMBRÉ · Folding beach shade",title:"Sun? *Blocked.*",text:"The square shade you carry to the beach, set on the sand and lie back under.",btn1:"Shop OMBRÉ",link1:"product",btn2:"",link2:"about",badge:true,badgeTop:"{price}",badgeText:"Cash on delivery",height:"full"},items:[{icon:"size",title:"A square of *shade*",text:"50 × 50 cm of canvas. Big enough for your head and shoulders, small enough to carry under one arm."},{icon:"frame",title:"Folds *flat*",text:"A wooden frame that opens in seconds and folds flat for the walk back from the beach."},{icon:"check",title:"Tilt it. *Lie back.*",text:"Set it on the sand, angle it to the sun and lie in your own shade, wherever you are."},{icon:"cash",title:"{price}, *delivered*",text:"{fee} delivery anywhere in Lebanon. You pay the driver in cash when it arrives."}]},
+    {id:"hero",type:"hero",s:{layout:"photo",image:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/42825e0c-7d9f-4c0b-8974-a5d83e0d84d0.webp",image_blue:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/59eb4910-f2b2-448a-bfa9-5558c8e576f9.webp",img_beige:"img/beige-cut.webp",img_blue:"img/blue-cut.webp",eyebrow:"OMBRÉ · Folding beach shade",title:"Sun? *Blocked.*",text:"The square shade you carry to the beach, set on the sand and lie back under.",btn1:"Shop OMBRÉ",link1:"product",btn2:"",link2:"about",badge:true,badgeTop:"{price}",badgeText:"Cash on delivery",height:"full"},items:[{icon:"size",title:"A square of *shade*",text:"50 × 50 cm of canvas. Big enough for your head and shoulders, small enough to carry under one arm."},{icon:"frame",title:"Folds *flat*",text:"A wooden frame that opens in seconds and folds flat for the walk back from the beach."},{icon:"check",title:"Tilt it. *Lie back.*",text:"Set it on the sand, angle it to the sun and lie in your own shade, wherever you are."},{icon:"cash",title:"{price}, *delivered*",text:"{fee} delivery anywhere in Lebanon. You pay the driver in cash when it arrives."}]},
     {id:"usps",type:"usps",s:{},items:[{icon:"size",title:"50 × 50 cm",text:"Square shade"},{icon:"frame",title:"Folding frame",text:"Wood, carried by hand"},{icon:"cash",title:"Cash on delivery",text:"Pay when it arrives"},{icon:"truck",title:"{fee} delivery",text:"Anywhere in Lebanon"}]},
     {id:"featured",type:"featured",s:{eyebrow:"The product",title:"The *Ombre*",text:"A square of canvas on a folding wooden frame. Set it on the sand, tilt it over your head and stay in the shade while you lie in the sun.",link:"View full details"}},
     {id:"editorial",type:"editorial",s:{layout:"compare",imageAfter:"img/inuse.jpg",eyebrow:"On the sand",quote:"Hand up, squint, shift. Or bring your own shade.",image1:"img/couple.jpg",image2:"img/hands.jpg"}},
     {id:"colours",type:"colours",s:{title:"Pick a colour",link:"Shop all"}},
     {id:"steps",type:"steps",s:{title:"How ordering *works*",text:"No card, no account. Order in a minute and pay the driver."},items:[{title:"Choose your colour",text:"Beige or Blue, as many as you like. Add them to your cart."},{title:"We confirm on WhatsApp",text:"Leave your name, phone and address. We message you to confirm the order."},{title:"Pay on delivery",text:"We deliver anywhere in Lebanon for {fee}. You pay in cash when it arrives."}]},
-    {id:"band",type:"band",s:{image:"img/shore.jpg",eyebrow:"Ombre · Lebanon",title:"Shade, carried.",btn:"Shop now",link:"shop"}},
+    {id:"band",type:"band",s:{image:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9ec7d0d6-8863-4e35-bd22-d7173cd4d8ff.webp",eyebrow:"Ombre · Lebanon",title:"Shade, carried.",btn:"Shop now",link:"shop"}},
     {id:"faq",type:"faq",s:{eyebrow:"Questions",title:"Good to *know*",text:"Anything else? Message us on WhatsApp at {whatsapp}."},items:[{q:"How much is delivery?",a:"{fee}, anywhere in Lebanon."},{q:"How do I pay?",a:"Cash on delivery. You pay the driver when your Ombre arrives. No card needed."},{q:"How big is it?",a:"Ombre is square, 50 × 50 cm."},{q:"Which colours are there?",a:"Two: Beige and Blue."},{q:"What happens after I order?",a:"You get an order number straight away, and we contact you on WhatsApp to confirm before we deliver."}]},
-    {id:"gallery",type:"gallery",s:{title:"@weareombre",link:"Follow on Instagram"},items:[{image:"img/inuse.jpg"},{image:"img/blue-detail.jpg"},{image:"img/hands.jpg"},{image:"img/beige-detail.jpg"},{image:"img/couple.jpg"}]}
+    {id:"gallery",type:"gallery",s:{title:"@weareombre",link:"Follow on Instagram"},items:[{image:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/62191628-9cc3-4344-9c1f-3d87c026c33f.webp"},{image:"img/inuse.jpg"},{image:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9ec7d0d6-8863-4e35-bd22-d7173cd4d8ff.webp"},{image:"img/hands.jpg"},{image:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/eeff6310-0722-4971-b774-25b6e67449e1.webp"}]}
   ],
   product:{subtitle:"Square folding beach shade, 50 × 50 cm",waBtn:"Order on WhatsApp",trust1:"Cash on delivery",trust2:"{fee} across Lebanon",trust3:"Confirmed on WhatsApp",
     delivery:"We deliver to all eight governorates of Lebanon for a flat {fee}. We contact you on WhatsApp to confirm your order and arrange delivery.",
-    payment:"Cash on delivery only for now. You pay the driver when your order arrives.",bandImage:"img/inuse-wide.jpg",bandTitle:"Lie back.\nSun? Blocked."},
+    payment:"Cash on delivery only for now. You pay the driver when your order arrives.",bandImage:"https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/59eb4910-f2b2-448a-bfa9-5558c8e576f9.webp",bandTitle:"Lie back.\nSun? Blocked."},
   productSpecs:[{k:"Shape",v:"Square"},{k:"Size",v:"50 × 50 cm"},{k:"Frame",v:"Folding, wood"},{k:"Colours",v:"Beige, Blue"}],
   about:{eyebrow:"Our story",title:"Made for *the sand.*",image:"img/hands.jpg",manifesto:"Ombre began with a simple wish: *a little shade*, exactly where you lie, that you can carry to the beach and fold away after.",bandImage:"img/couple.jpg",bandTitle:"Sun? Blocked.",bandBtn:"Shop the Ombre"},
   aboutPillars:[{label:"01 · Shape",title:"A square of shade",text:"50 × 50 cm of canvas, the right size to cover your head and shoulders."},{label:"02 · Frame",title:"Wood that folds",text:"A folding wooden frame, marked with the Ombre name."},{label:"03 · Colour",title:"Beige and Blue",text:"Two colours, picked for the beach."}],
@@ -1036,7 +1042,7 @@ const LINKS=[["home","Home"],["product","Product page"],["shop","Shop"],["about"
 const ICONS=[["size","Size"],["frame","Frame"],["cash","Cash"],["truck","Delivery"],["chat","WhatsApp"],["check","Check"]];
 const F=(k,label,type="text",x={})=>({k,label,type,...x});
 const SCHEMA={
-  hero:{name:"Image banner",fields:[F("layout","Layout","select",{options:[["photo","Photo banner"],["cinematic","Cinematic product with colour swatches"]]}),F("img_beige","Beige product photo (cinematic)","image"),F("img_blue","Blue product photo (cinematic)","image"),F("image","Banner image (photo layout)","image"),F("img_beach","Beach photo at the end of the story (cinematic)","image"),F("finTitle","Closing heading (cinematic)"),F("finText","Closing text (cinematic)","textarea"),F("eyebrow","Small heading"),F("title","Heading","textarea"),F("text","Text","textarea"),F("btn1","First button label"),F("link1","First button link","link"),F("btn2","Second button label"),F("link2","Second button link","link"),F("height","Banner height","select",{options:[["full","Full screen"],["large","Large"],["medium","Medium"]]}),F("badge","Show round badge","toggle"),F("badgeTop","Badge big text"),F("badgeText","Badge small text")],list:{label:"Story chapter (cinematic)",max:6,fields:[F("icon","Icon","select",{options:ICONS}),F("title","Heading"),F("text","Text","textarea")],blank:{icon:"check",title:"New *chapter*",text:"A line about OMBRÉ."}}},
+  hero:{name:"Image banner",fields:[F("layout","Layout","select",{options:[["photo","Photo banner"],["cinematic","Cinematic product with colour swatches"]]}),F("img_beige","Beige product photo (cinematic)","image"),F("img_blue","Blue product photo (cinematic)","image"),F("image","Banner image (photo layout)","image"),F("image_blue","Banner image in Blue (photo layout, optional)","image"),F("img_beach","Beach photo at the end of the story (cinematic)","image"),F("finTitle","Closing heading (cinematic)"),F("finText","Closing text (cinematic)","textarea"),F("eyebrow","Small heading"),F("title","Heading","textarea"),F("text","Text","textarea"),F("btn1","First button label"),F("link1","First button link","link"),F("btn2","Second button label"),F("link2","Second button link","link"),F("height","Banner height","select",{options:[["full","Full screen"],["large","Large"],["medium","Medium"]]}),F("badge","Show round badge","toggle"),F("badgeTop","Badge big text"),F("badgeText","Badge small text")],list:{label:"Story chapter (cinematic)",max:6,fields:[F("icon","Icon","select",{options:ICONS}),F("title","Heading"),F("text","Text","textarea")],blank:{icon:"check",title:"New *chapter*",text:"A line about OMBRÉ."}}},
   usps:{name:"Icons with text",fields:[],list:{label:"Item",max:6,fields:[F("icon","Icon","select",{options:ICONS}),F("title","Heading"),F("text","Text")],blank:{icon:"check",title:"New item",text:"Short description"}}},
   featured:{name:"Featured product",single:true,fields:[F("eyebrow","Small heading"),F("title","Heading"),F("text","Text","textarea"),F("link","Details link label")]},
   editorial:{name:"Editorial photos",fields:[F("layout","Layout","select",{options:[["compare","Before and after slider"],["collage","Two photos (collage)"]]}),F("eyebrow","Small heading"),F("quote","Quote","textarea"),F("image1","Large image, or the before photo (slider)","image"),F("image2","Small image (collage)","image"),F("imageAfter","After photo, with OMBRÉ (slider)","image"),F("beforeLabel","Before label (slider)"),F("beforeText","Before line (slider)"),F("afterLabel","After label (slider)"),F("afterText","After line (slider)")]},
@@ -1071,14 +1077,14 @@ const HREF=l=>l==="faq"?"#home":"#"+(LINKS.some(([k])=>k===l)?l:"home");
 const ANCH=l=>l==="faq"?' data-anchor="faq"':"";
 
 const R={
-hero:(s,it)=>s.layout!=="photo"?cineHTML(s,it):`<section class="hero h-${s.height||"full"}">
-  ${IMG(s.image)?`<img src="${IMG(s.image)}" alt="">`:""}
+hero:(s,it)=>s.layout!=="photo"?cineHTML(s,it):`<section class="hero h-${s.height||"full"}${IMG(s.image_blue)?" duo-h":""}" id="hhero">
+  ${IMG(s.image)?`<img src="${IMG(s.image)}" alt="" data-c="beige" class="${IMG(s.image_blue)&&sel==="blue"?"off":""}">`:""}${IMG(s.image_blue)?`<img src="${IMG(s.image_blue)}" alt="" data-c="blue" class="${sel==="blue"?"":"off"}">`:""}
   ${s.badge?`<div class="badge"><div><b>${T(s.badgeTop)}</b>${T(s.badgeText)}</div></div>`:""}
   <div class="wrap in">
     <h1 class="rv">${s.eyebrow?`<span class="up">${T(s.eyebrow)}</span>`:""}${T(s.title)}</h1>
     <div class="row rv" style="animation-delay:.12s">
       <p>${T(s.text)}</p>
-      <div class="ctas">${s.btn1?`<a href="${HREF(s.link1)}"${ANCH(s.link1)} class="btn light">${T(s.btn1)} ${ARW}</a>`:""}${s.btn2?`<a href="${HREF(s.link2)}"${ANCH(s.link2)} class="btn ghost-light">${T(s.btn2)}</a>`:""}</div>
+      <div class="ctas">${IMG(s.image_blue)?`<div class="sw hsw">${swatches(sel,"data-fsel")}</div>`:""}${s.btn1?`<a href="${HREF(s.link1)}"${ANCH(s.link1)} class="btn light">${T(s.btn1)} ${ARW}</a>`:""}${s.btn2?`<a href="${HREF(s.link2)}"${ANCH(s.link2)} class="btn ghost-light">${T(s.btn2)}</a>`:""}</div>
     </div>
   </div></section>`,
 usps:(s,it)=>`<div class="wrap"><div class="usps" style="--cols:${Math.min(4,Math.max(1,it.length))}">${it.map(u=>`<div class="usp">${ICON[u.icon]||ICON.check}<div><b>${T(u.title)}</b><span>${T(u.text)}</span></div></div>`).join("")}</div></div>`,
@@ -1215,6 +1221,7 @@ function cineTick(){const c=$(".cine");if(!c){document.body.classList.remove("ci
 function cineScroll(){if(_cineRaf)return;_cineRaf=requestAnimationFrame(()=>{_cineRaf=0;cineTick()})}
 window.addEventListener("resize",cineScroll,{passive:true});
 function cineStep(d){const c=$(".cine");if(!c)return;const ids=VIS().map(([id])=>id),i=ids.indexOf(c.dataset.c),id=ids[(i+d+ids.length)%ids.length];setSel(id);cineSet(id,true);featSet(id)}
+function heroSet(id){$$("#hhero img[data-c]").forEach(i=>i.classList.toggle("off",i.dataset.c!==id));$$("#hhero .swb").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fsel===id))}
 function featSet(id){if(!$("#fstage"))return;$$("#fstage img").forEach(i=>i.classList.toggle("off",i.dataset.c!==id));$("#fcap").textContent=`No. ${id==="beige"?"01":"02"} — ${COLORS[id].name}`;$("#fstage .lbl").textContent="Studio · "+COLORS[id].name;$$("#fsw .swb").forEach(x=>x.setAttribute("aria-pressed",x.dataset.fsel===id));$("#fstock").innerHTML=stockHTML(id)}
 function renderHome(){const vis=SITE.home.filter(x=>!x.hidden);
   return vis.map(x=>`<div class="sw-sec" data-sid="${x.id}">${(R[x.type]||(()=>""))(x.s||{},x.items||[])}</div>`).join("")||`<section class="sec wrap"><p class="muted">This page has no visible sections.</p></section>`}
@@ -1407,7 +1414,7 @@ document.addEventListener("click",e=>{
   if(b.dataset.qd){const o=b.closest("[data-q]").querySelector("output");o.textContent=Math.max(1,Math.min(Math.max(1,left(sel)),+o.textContent+ +b.dataset.qd))}
   if(b.dataset.addsel!==undefined){const o=document.querySelector("[data-q] output");add(sel,o?+o.textContent:1);if(o)o.textContent=1;const st=$("#fstock");if(st)st.innerHTML=stockHTML(sel)}
   if(b.dataset.addone){e.preventDefault();e.stopPropagation();add(b.dataset.addone,1)}
-  if(b.dataset.fsel){const id=b.dataset.fsel;setSel(id);featSet(id);cineSet(id)}
+  if(b.dataset.fsel){const id=b.dataset.fsel;setSel(id);featSet(id);cineSet(id);heroSet(id)}
   if(b.dataset.csel){const id=b.dataset.csel;setSel(id);cineSet(id,true);featSet(id)}
   if(b.dataset.cstep)cineStep(+b.dataset.cstep);
   if(b.dataset.psel){setSel(b.dataset.psel);const y=window.scrollY;render();window.scrollTo({top:y,behavior:"instant"})}
@@ -1628,7 +1635,7 @@ EI.ai=SV('<path d="M10 2.5l1.7 4.6 4.6 1.7-4.6 1.7L10 15.1l-1.7-4.6L3.7 8.8l4.6-
 /* AI assistant: the server returns a reply plus edits ("ops") that go into the draft */
 const AI={msgs:[],busy:false,input:""};
 const AI_ROOTS=["theme","global","home","product","productSpecs","about","aboutPillars","shop"];
-const AI_IMGS=["img/inuse-wide.jpg","img/inuse.jpg","img/couple.jpg","img/hands.jpg","img/shore.jpg","img/beige.jpg","img/beige-detail.jpg","img/blue.jpg","img/blue-detail.jpg"];
+const AI_IMGS=["https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/42825e0c-7d9f-4c0b-8974-a5d83e0d84d0.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/59eb4910-f2b2-448a-bfa9-5558c8e576f9.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9269bc96-7451-4471-9316-e9524e1fad19.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/eeff6310-0722-4971-b774-25b6e67449e1.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/9ec7d0d6-8863-4e35-bd22-d7173cd4d8ff.webp","https://d2ol7oe51mr4n9.cloudfront.net/user_3LroGCqfE0ypgUQOD8pQfyK8B96/62191628-9cc3-4344-9c1f-3d87c026c33f.webp","img/inuse-wide.jpg","img/inuse.jpg","img/couple.jpg","img/hands.jpg","img/shore.jpg","img/beige.jpg","img/beige-detail.jpg","img/blue.jpg","img/blue-detail.jpg"];
 const AI_CHIPS=["Make the home page heading more summery","Add a question about how to fold it","Change the button colour to a sand tone","Add a customer quotes section"];
 function aiSchemaText(){const fl=fs=>fs.map(f=>f.k+(f.type==="select"?"="+f.options.map(o=>o[0]).join("|"):f.type==="text"?"":"("+f.type+")")).join(", ");
   return Object.entries(SCHEMA).map(([k,S])=>`- ${k} (${S.name}${S.single?", only one allowed":""}): s = {${fl(S.fields)}}${S.list?`; items (max ${S.list.max}) = {${fl(S.list.fields)}}`:""}`).join("\n")
